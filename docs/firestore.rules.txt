@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function esAdmin() {
+      return autenticado()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.rol == 'admin';
+    }
+
+    function eventoValido() {
+      return request.resource.data.keys().hasOnly(['tipo', 'detalle', 'ts'])
+          && request.resource.data.keys().hasAll(['tipo', 'detalle', 'ts'])
+          && request.resource.data.tipo in ['ESTADO', 'ALERTA']
+          && request.resource.data.detalle is string
+          && request.resource.data.ts is int;
+    }
+
+    match /users/{uid} {
+      allow read: if autenticado() && request.auth.uid == uid;
+      allow create: if autenticado() && request.auth.uid == uid
+                    && request.resource.data.keys().hasOnly(['email', 'rol'])
+                    && request.resource.data.rol == 'viewer';
+      allow update, delete: if false;
+    }
+
+    match /config/mqtt_viewer {
+      allow read: if autenticado();
+    }
+
+    match /config/mqtt_admin {
+      allow read: if esAdmin();
+    }
+
+    match /eventos/{eventoId} {
+      allow read: if autenticado();
+      allow create, update: if autenticado() && eventoValido();
+      allow delete: if false;
+    }
+  }
+}

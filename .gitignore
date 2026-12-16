@@ -1,0 +1,21 @@
+# Secretos y archivos locales (NUNCA subir)
+secrets.h
+google-services.json
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# Android Studio y Gradle
+.gradle/
+.kotlin/
+.idea/
+*.iml
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
