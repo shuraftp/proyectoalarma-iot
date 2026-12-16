@@ -103,6 +103,4 @@ La comunicación es **bidireccional**: la app envía comandos en `cmd` (QoS 1) y
 
 ## Enlaces
 
-- Video demostrativo: **[PEGAR ENLACE]**
-- Proyecto de Wokwi (copia con claves falsas): **[PEGAR ENLACE]**
-- Informe: carpeta `docs/`
+- Video demostrativo: https://drive.google.com/file/d/1681-xGrnvT2BrQ2GCfBcpDnvpiwo6Qf0/view?usp=sharing
